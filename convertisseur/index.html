@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convertisseur sportif et devises : longueur, masse, température et monnaies (TND, EUR, USD, GBP, CAD) avec résultat instantané.">
+  <title>Apex Convert – Convertisseur Sport &amp; Devises</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-conteneur">
+      <div class="marque">
+        <span class="badge-marque" aria-hidden="true">PRO</span>
+        <div>
+          <h1>Apex <span>Convert</span></h1>
+          <p class="sous-titre">Distance, charge, climat et devises — précision instantanée.</p>
+        </div>
+      </div>
+
+      <p class="statut-app">Conversion en direct</p>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <!-- Zone principale : Cockpit de conversion + Photo sportive dynamique -->
+    <section class="grille-principale" aria-labelledby="titre-convertisseur">
+      <h2 id="titre-convertisseur" class="sr-only">Outil de conversion</h2>
+
+      <!-- Colonne gauche : Contrôles et tableau de résultat -->
+      <div class="panneau-cockpit">
+        <!-- Sélecteur de catégorie -->
+        <div class="categories" role="group" aria-label="Catégorie de conversion">
+          <button type="button" class="btn-categorie actif" data-categorie="longueur" aria-pressed="true">Longueur</button>
+          <button type="button" class="btn-categorie" data-categorie="masse" aria-pressed="false">Masse</button>
+          <button type="button" class="btn-categorie" data-categorie="temperature" aria-pressed="false">Température</button>
+          <button type="button" class="btn-categorie" data-categorie="devises" aria-pressed="false">Devises</button>
+        </div>
+
+        <!-- Formulaire de conversion -->
+        <form id="formulaire-conversion" class="formulaire-conversion" novalidate>
+          <div class="groupe-champ">
+            <label for="valeur">Valeur à convertir</label>
+            <input
+              type="text"
+              id="valeur"
+              name="valeur"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="Ex. 10,5"
+              aria-describedby="message-erreur"
+            >
+            <p id="message-erreur" class="message-erreur" aria-live="polite"></p>
+          </div>
+
+          <!-- Raccourcis sportifs remplis dynamiquement en JS -->
+          <div class="zone-presets">
+            <p class="libelle-presets">Raccourcis rapides</p>
+            <div id="liste-presets" class="liste-presets" role="group" aria-label="Valeurs prédéfinies"></div>
+          </div>
+
+          <!-- Unités et bouton d'inversion -->
+          <div class="zone-unites">
+            <div class="groupe-champ">
+              <label for="unite-depart">Unité de départ</label>
+              <select id="unite-depart" name="unite-depart">
+                <option value="km" selected>Kilomètre (km)</option>
+                <option value="m">Mètre (m)</option>
+                <option value="cm">Centimètre (cm)</option>
+                <option value="mm">Millimètre (mm)</option>
+                <option value="mi">Mile (mi)</option>
+                <option value="ft">Pied (ft)</option>
+                <option value="in">Pouce (in)</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="btn-inverser"
+              class="btn-inverser"
+              aria-label="Inverser l’unité de départ et l’unité d’arrivée"
+              title="Inverser les unités"
+            >
+              <span class="icone-inverser" aria-hidden="true">⇄</span>
+            </button>
+
+            <div class="groupe-champ">
+              <label for="unite-arrivee">Unité d’arrivée</label>
+              <select id="unite-arrivee" name="unite-arrivee">
+                <option value="km">Kilomètre (km)</option>
+                <option value="m" selected>Mètre (m)</option>
+                <option value="cm">Centimètre (cm)</option>
+                <option value="mm">Millimètre (mm)</option>
+                <option value="mi">Mile (mi)</option>
+                <option value="ft">Pied (ft)</option>
+                <option value="in">Pouce (in)</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="note-taux" class="note-taux" hidden>
+            Taux indicatifs fixes enregistrés dans <code>js/script.js</code> (facilement modifiables).
+          </p>
+
+          <div class="actions-form">
+            <button type="button" id="btn-reinitialiser" class="btn-reset">Réinitialiser</button>
+          </div>
+        </form>
+
+        <!-- Affichage façon tableau d'affichage / chrono -->
+        <div class="ecran-resultat" aria-live="polite">
+          <div class="ecran-entete">
+            <span class="etiquette-resultat">Résultat</span>
+            <span id="tag-photo" class="tag-ecran">COURSE</span>
+          </div>
+          <output id="resultat" class="valeur-resultat" for="valeur unite-depart unite-arrivee">—</output>
+          <p id="equivalence" class="equivalence">1 km = 1 000 m</p>
+        </div>
+      </div>
+
+      <!-- Colonne droite : Visuel photo sportif dynamique -->
+      <aside class="panneau-photo" aria-label="Illustration sportive de la catégorie">
+        <figure id="cadre-photo" class="cadre-photo sans-photo" data-theme="longueur">
+          <img
+            id="photo-sport"
+            src="images/running.jpg"
+            alt="Athlète en pleine course sur une piste d'athlétisme"
+            class="photo-sport"
+            width="640"
+            height="800"
+          >
+          <div class="motif-fallback" aria-hidden="true">
+            <span id="code-fallback" class="code-fallback">01</span>
+            <span id="mot-fallback" class="mot-fallback">RUN</span>
+          </div>
+          <figcaption class="legende-photo">
+            <p id="badge-photo" class="badge-photo">01 // Piste &amp; Distance</p>
+            <h3 id="titre-photo" class="titre-photo">Course &amp; Performance</h3>
+            <p id="desc-photo" class="desc-photo">Convertissez instantanément vos distances d’entraînement du 100 m jusqu’au marathon.</p>
+          </figcaption>
+        </figure>
+      </aside>
+    </section>
+
+    <!-- Bandeau de repères sportifs -->
+    <section class="section-reperes" aria-labelledby="titre-reperes">
+      <h2 id="titre-reperes" class="titre-section">Repères <span>express</span></h2>
+
+      <div class="grille-reperes">
+        <article class="carte-repere">
+          <p class="repere-categorie">Course</p>
+          <h3>Marathon officiel</h3>
+          <p class="repere-valeur">42,195 km <span>≈ 26,22 mi</span></p>
+        </article>
+
+        <article class="carte-repere">
+          <p class="repere-categorie">Musculation</p>
+          <h3>Barre olympique</h3>
+          <p class="repere-valeur">20 kg <span>≈ 44,09 lb</span></p>
+        </article>
+
+        <article class="carte-repere">
+          <p class="repere-categorie">Outdoor</p>
+          <h3>Confort d’effort</h3>
+          <p class="repere-valeur">18 °C <span>≈ 64,4 °F</span></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="conteneur footer-conteneur">
+      <p>© 2026 Grami Amal — Projet 4 (TP Programmation Web, ESEN La Manouba).</p>
+      <p class="footer-note">Design Sport &amp; Performance — HTML5 / CSS3 / JS pur</p>
+    </div>
+  </footer>
+</body>
+</html>

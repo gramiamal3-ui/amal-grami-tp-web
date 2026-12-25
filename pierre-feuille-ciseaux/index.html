@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre - Feuille - Ciseaux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>✊ Pierre - ✋ Feuille - ✌️ Ciseaux</h1>
+    <p>Le grand duel commence !</p>
+  </header>
+
+  <main>
+
+    <section class="scores">
+      <div class="score-card">
+        <span>👤</span>
+        <h3>Joueur</h3>
+        <p id="score-joueur">0</p>
+      </div>
+
+      <div class="score-card">
+        <span>🤖</span>
+        <h3>Ordinateur</h3>
+        <p id="score-ordi">0</p>
+      </div>
+    </section>
+    <div class="manches">
+  Manche <span id="manche-actuelle">1</span> / 3
+</div>
+
+    <section class="jeu">
+
+      <h2>⚔️ Que le meilleur gagne !</h2>
+
+      <div class="duel">
+
+        <div class="joueur-zone">
+          <h3>👤 Vous</h3>
+          <div class="choix-affiche" id="choix-joueur">❔</div>
+          <p>Votre choix</p>
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="joueur-zone">
+          <h3>🤖 Ordinateur</h3>
+          <div class="choix-affiche" id="choix-ordi">❔</div>
+          <p>Son choix</p>
+        </div>
+
+      </div>
+
+      <h3 class="instruction">Choisissez votre arme !</h3>
+
+      <div class="boutons-choix">
+        <button id="btn-pierre" type="button">
+          <span>✊</span>
+          <small>Pierre</small>
+        </button>
+
+        <button id="btn-feuille" type="button">
+          <span>✋</span>
+          <small>Feuille</small>
+        </button>
+
+        <button id="btn-ciseaux" type="button">
+          <span>✌️</span>
+          <small>Ciseaux</small>
+        </button>
+      </div>
+
+      <div class="resultat">
+        <h2>Résultat</h2>
+        <p id="message">🎮 Faites votre premier choix !</p>
+      </div>
+
+      <button id="btn-rejouer" type="button" disabled>
+  🔄 Rejouer
+</button>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 - Pierre Feuille Ciseaux | Bonne chance !</p>
+    <a href="../index.html">Retour à l'accueil</a>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

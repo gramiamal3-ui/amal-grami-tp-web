@@ -1,0 +1,706 @@
+/* =========================================================
+   Variables de thème (mode clair par défaut / mode sombre)
+   ========================================================= */
+:root {
+  --couleur-fond: #f4f6fa;
+  --couleur-fond-alt: #eaeff7;
+  --couleur-surface: #ffffff;
+  --couleur-texte: #1e293b;
+  --couleur-texte-secondaire: #475569;
+  --couleur-accent: #1d4ed8;
+  --couleur-accent-survol: #1e40af;
+  --couleur-accent-texte: #ffffff;
+  --couleur-bordure: #cbd5e1;
+  --couleur-erreur: #b91c1c;
+  --couleur-erreur-fond: #fee2e2;
+  --couleur-erreur-texte: #991b1b;
+  --couleur-succes-fond: #dcfce7;
+  --couleur-succes-texte: #166534;
+  --ombre-carte: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --rayon: 0.75rem;
+  --transition: 0.25s ease;
+}
+
+:root[data-theme="sombre"] {
+  --couleur-fond: #0f172a;
+  --couleur-fond-alt: #131e35;
+  --couleur-surface: #1e293b;
+  --couleur-texte: #f1f5f9;
+  --couleur-texte-secondaire: #cbd5e1;
+  --couleur-accent: #60a5fa;
+  --couleur-accent-survol: #93c5fd;
+  --couleur-accent-texte: #0f172a;
+  --couleur-bordure: #334155;
+  --couleur-erreur: #fca5a5;
+  --couleur-erreur-fond: #7f1d1d;
+  --couleur-erreur-texte: #fecaca;
+  --couleur-succes-fond: #14532d;
+  --couleur-succes-texte: #bbf7d0;
+  --ombre-carte: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   Réinitialisation et styles de base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--couleur-accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+/* Évite que la barre fixe recouvre le titre lors d'un clic sur une ancre */
+section[id] {
+  scroll-margin-top: 4.75rem;
+}
+
+/* =========================================================
+   En-tête et navigation
+   ========================================================= */
+.entete-principale {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--couleur-surface);
+  border-bottom: 1px solid var(--couleur-bordure);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.entete-conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+.logo:hover {
+  color: var(--couleur-accent);
+  text-decoration: none;
+}
+
+.liste-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-nav a {
+  color: var(--couleur-texte);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.liste-nav a:hover,
+.liste-nav a:focus-visible {
+  color: var(--couleur-accent);
+  border-bottom-color: var(--couleur-accent);
+  text-decoration: none;
+}
+
+.actions-entete {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.btn-icone:hover {
+  border-color: var(--couleur-accent);
+}
+
+.btn-menu {
+  display: none;
+}
+
+/* =========================================================
+   Section Hero (photo et présentation)
+   ========================================================= */
+.hero {
+  padding: 4.5rem 0;
+  background-color: var(--couleur-fond-alt);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.hero-conteneur {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-photo {
+  flex-shrink: 0;
+}
+
+.photo-profil {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--couleur-accent);
+  box-shadow: var(--ombre-carte);
+  background-color: var(--couleur-surface);
+}
+
+.surtitre {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  color: var(--couleur-accent);
+}
+
+.hero-presentation h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.accroche {
+  margin: 0 0 1.75rem;
+  max-width: 60ch;
+  color: var(--couleur-texte-secondaire);
+  font-size: 1.05rem;
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   Boutons réutilisables
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-principal {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-accent-texte);
+}
+
+.btn-principal:hover {
+  background-color: var(--couleur-accent-survol);
+}
+
+.btn-secondaire {
+  background-color: transparent;
+  color: var(--couleur-texte);
+  border-color: var(--couleur-bordure);
+}
+
+.btn-secondaire:hover {
+  border-color: var(--couleur-accent);
+  color: var(--couleur-accent);
+}
+
+/* =========================================================
+   Sections génériques
+   ========================================================= */
+.section {
+  padding: 4rem 0;
+}
+
+.section-alternee {
+  background-color: var(--couleur-fond-alt);
+}
+
+.titre-section {
+  margin: 0 0 2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--couleur-accent);
+  display: inline-block;
+}
+
+/* =========================================================
+   Formation et Expériences
+   ========================================================= */
+.liste-parcours {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.carte-parcours {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.carte-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.carte-entete h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.periode {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-accent);
+}
+
+.etablissement {
+  margin: 0.35rem 0 0.75rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.carte-parcours p:last-child {
+  margin-bottom: 0;
+}
+
+.liste-details {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.liste-details li + li {
+  margin-top: 0.35rem;
+}
+
+/* =========================================================
+   Compétences (barres animées)
+   ========================================================= */
+.grille-competences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.carte-competence {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.carte-competence h3 {
+  margin: 0 0 1.25rem;
+}
+
+.competence + .competence {
+  margin-top: 1.1rem;
+}
+
+.competence-entete {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.competence-valeur {
+  color: var(--couleur-accent);
+  font-weight: 700;
+}
+
+.barre-fond {
+  width: 100%;
+  height: 0.7rem;
+  border-radius: 999px;
+  background-color: var(--couleur-fond-alt);
+  border: 1px solid var(--couleur-bordure);
+  overflow: hidden;
+}
+
+.barre-remplissage {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--couleur-accent);
+  transition: width 0.9s ease-out;
+}
+
+/* =========================================================
+   Projets
+   ========================================================= */
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.carte-projet {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.carte-projet:hover {
+  transform: translateY(-4px);
+  border-color: var(--couleur-accent);
+}
+
+.carte-projet h3 {
+  margin: 0 0 0.65rem;
+}
+
+.carte-projet p {
+  margin: 0 0 1rem;
+  color: var(--couleur-texte-secondaire);
+  flex-grow: 1;
+}
+
+.liste-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.liste-tags li {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--couleur-fond-alt);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.lien-projet {
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+/* =========================================================
+   Contact et formulaire
+   ========================================================= */
+.grille-contact {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.infos-contact h3 {
+  margin-top: 0;
+}
+
+.infos-contact p {
+  color: var(--couleur-texte-secondaire);
+}
+
+.liste-coordonnees {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.formulaire-contact {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 1.75rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.groupe-champ {
+  margin-bottom: 1.1rem;
+}
+
+.groupe-champ label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.groupe-champ input,
+.groupe-champ textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  transition: border-color var(--transition);
+}
+
+.groupe-champ textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.groupe-champ input:focus,
+.groupe-champ textarea:focus {
+  border-color: var(--couleur-accent);
+}
+
+.groupe-champ .champ-invalide {
+  border-color: var(--couleur-erreur);
+}
+
+.message-erreur {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--couleur-erreur);
+  min-height: 1.1em;
+}
+
+.etat-formulaire {
+  margin: 1rem 0 0;
+  padding: 0;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.etat-formulaire.succes {
+  padding: 0.85rem 1rem;
+  background-color: var(--couleur-succes-fond);
+  color: var(--couleur-succes-texte);
+}
+
+.etat-formulaire.erreur {
+  padding: 0.85rem 1rem;
+  background-color: var(--couleur-erreur-fond);
+  color: var(--couleur-erreur-texte);
+}
+
+/* =========================================================
+   Pied de page et bouton retour en haut
+   ========================================================= */
+.pied-de-page {
+  background-color: var(--couleur-surface);
+  border-top: 1px solid var(--couleur-bordure);
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.footer-conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-conteneur p {
+  margin: 0;
+}
+
+.btn-haut {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--couleur-accent);
+  color: var(--couleur-accent-texte);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--ombre-carte);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+}
+
+.btn-haut.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.btn-haut:hover {
+  transform: translateY(-3px);
+  background-color: var(--couleur-accent-survol);
+}
+
+/* =========================================================
+   Responsive (tablette et mobile)
+   ========================================================= */
+@media (max-width: 768px) {
+  .btn-menu {
+    display: inline-flex;
+  }
+
+  .liste-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre-carte);
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .liste-nav.ouvert {
+    display: flex;
+  }
+
+  .liste-nav a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--couleur-bordure);
+  }
+
+  .liste-nav li:last-child a {
+    border-bottom: none;
+  }
+
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .hero-conteneur {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.75rem;
+  }
+
+  .hero-boutons {
+    justify-content: center;
+  }
+
+  .photo-profil {
+    width: 180px;
+    height: 180px;
+  }
+
+  .grille-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .formulaire-contact,
+  .carte-parcours,
+  .carte-competence,
+  .carte-projet {
+    padding: 1.25rem;
+  }
+
+  .btn-haut {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .barre-remplissage,
+  .carte-projet,
+  .btn,
+  .btn-haut {
+    transition: none;
+  }
+}

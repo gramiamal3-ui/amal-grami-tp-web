@@ -1,0 +1,318 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: radial-gradient(circle at top, #253b70, #101629 75%);
+  color: white;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  padding: 30px 15px;
+  background: rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+header p {
+  color: #a5b4fc;
+  margin-top: 10px;
+}
+
+/* MAIN */
+main {
+  width: 92%;
+  max-width: 750px;
+  margin: 30px auto;
+}
+
+/* SCORES */
+.scores {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.score-card {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 15px 35px;
+  width: 180px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.score-card span {
+  font-size: 30px;
+}
+
+.score-card h3 {
+  margin: 8px 0;
+  color: #cbd5e1;
+}
+
+.score-card p {
+  font-size: 35px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+/* JEU */
+.jeu {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 25px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.jeu > h2 {
+  color: #67e8f9;
+  margin-bottom: 30px;
+}
+
+/* DUEL */
+.duel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 25px 0 35px;
+}
+
+.joueur-zone {
+  flex: 1;
+  max-width: 200px;
+  background: rgba(15,23,42,0.65);
+  padding: 20px 10px;
+  border-radius: 20px;
+}
+
+.joueur-zone h3 {
+  color: #c4b5fd;
+  font-size: 17px;
+}
+
+.choix-affiche {
+  font-size: 75px;
+  margin: 15px 0;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.joueur-zone p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.vs {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fbbf24;
+}
+
+/* INSTRUCTION */
+.instruction {
+  margin: 20px 0;
+  color: #e2e8f0;
+}
+
+/* BOUTONS */
+.boutons-choix {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.boutons-choix button {
+  width: 125px;
+  height: 125px;
+  border: 2px solid #647aff;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #3346a5, #202c68);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.boutons-choix button span {
+  font-size: 42px;
+}
+
+.boutons-choix button small {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.boutons-choix button:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: linear-gradient(145deg, #536dfe, #4338ca);
+  box-shadow: 0 10px 25px rgba(79,70,229,0.4);
+}
+
+.boutons-choix button:active {
+  transform: scale(0.95);
+}
+
+/* RESULTAT */
+.resultat {
+  margin: 30px auto 20px;
+  padding: 20px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 15px;
+}
+
+.resultat h2 {
+  color: #67e8f9;
+  margin-bottom: 12px;
+}
+
+#message {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f8fafc;
+  min-height: 28px;
+  line-height: 1.5;
+}
+
+/* REJOUER */
+#btn-rejouer {
+  margin-top: 15px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e94560, #be123c);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#btn-rejouer:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(233,69,96,0.4);
+}
+
+/* ANIMATION */
+.choix-affiche.animation {
+  animation: duel 0.4s ease;
+}
+
+@keyframes duel {
+  0% { transform: scale(0.7) rotate(-10deg); }
+  50% { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  margin-top: 20px;
+  background: rgba(0,0,0,0.2);
+  color: #94a3b8;
+}
+
+footer a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #67e8f9;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* TELEPHONE */
+@media (max-width: 500px) {
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  .scores {
+    gap: 10px;
+  }
+
+  .score-card {
+    width: 50%;
+    padding: 12px 5px;
+  }
+
+  .duel {
+    gap: 10px;
+  }
+
+  .joueur-zone {
+    padding: 15px 5px;
+  }
+
+  .choix-affiche {
+    font-size: 55px;
+  }
+
+  .boutons-choix {
+    gap: 10px;
+  }
+
+  .boutons-choix button {
+    width: 90px;
+    height: 100px;
+  }
+
+  .boutons-choix button span {
+    font-size: 32px;
+  }
+
+/* COMPTEUR DES MANCHES */
+.manches {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 12px 25px;
+  background: #334155;
+  color: #67e8f9;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* BOUTON DESACTIVE */
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* FIN DE PARTIE */
+.jeu-termine {
+  border: 2px solid #fbbf24;
+  animation: victoire 0.6s ease;
+}
+
+@keyframes victoire {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+}

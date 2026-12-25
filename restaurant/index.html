@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maison Zitouna : restaurant de cuisine tunisienne et méditerranéenne à La Manouba. Découvrez notre carte et réservez votre table en ligne.">
+  <title>Maison Zitouna – Cuisine tunisienne &amp; méditerranéenne</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- En-tête et menu de navigation responsive -->
+  <header class="entete-site">
+    <div class="conteneur entete-conteneur">
+      <a href="#accueil" class="logo">Maison <span>Zitouna</span></a>
+
+      <nav class="nav-principale" aria-label="Navigation principale">
+        <button type="button" id="btn-menu" class="btn-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+
+        <ul id="menu-principal" class="liste-nav">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">La Carte</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#reservation" class="lien-reserver">Réserver</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Accueil -->
+    <section id="accueil" class="hero" aria-labelledby="titre-principal">
+      <div class="conteneur hero-conteneur">
+        <div class="hero-texte">
+          <p class="surtitre">Saveurs de Tunisie &amp; de Méditerranée</p>
+          <h1 id="titre-principal">Maison Zitouna</h1>
+          <p class="accroche">
+            Une cuisine familiale et généreuse préparée chaque jour avec des produits
+            frais du marché, de l’huile d’olive pressée à froid et des épices sélectionnées
+            avec soin.
+          </p>
+          <div class="hero-boutons">
+            <a href="#carte" class="btn btn-principal">Découvrir la carte</a>
+            <a href="#reservation" class="btn btn-secondaire">Réserver une table</a>
+          </div>
+        </div>
+
+        <div class="hero-visuel">
+          <img src="image/premiereimg.webp" alt="Salle chaleureuse du restaurant Maison Zitouna avec tables dressées" class="image-hero" width="540" height="380">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Carte des plats (Grid + transitions au survol) -->
+    <section id="carte" class="section">
+      <div class="conteneur">
+        <header class="entete-section">
+          <h2 class="titre-section">La Carte des plats</h2>
+          <p class="sous-titre-section">Des recettes traditionnelles revisitées, servies du mardi au dimanche.</p>
+        </header>
+
+        <div class="filtres-carte" role="group" aria-label="Filtrer la carte par catégorie">
+          <button type="button" class="btn-filtre actif" data-categorie="tous" aria-pressed="true">Tous</button>
+          <button type="button" class="btn-filtre" data-categorie="entree" aria-pressed="false">Entrées</button>
+          <button type="button" class="btn-filtre" data-categorie="plat" aria-pressed="false">Plats</button>
+          <button type="button" class="btn-filtre" data-categorie="dessert" aria-pressed="false">Desserts</button>
+        </div>
+
+        <div class="grille-carte">
+          <!-- Entrée 1 -->
+          <article class="carte-plat" data-categorie="entree">
+            <div class="plat-image">
+              <img src="image/deuxiemeimg.jpg" alt="Brik croustillant à l'œuf et au thon servi avec du citron" width="400" height="270" loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Brik à l’œuf &amp; au thon</h3>
+                <span class="plat-prix">8,500 TND</span>
+              </div>
+              <span class="plat-categorie">Entrée</span>
+              <p class="plat-description">Feuille de malsouka dorée et croustillante garnie de thon, persil, câpres et œuf coulant, filet de citron frais.</p>
+            </div>
+          </article>
+
+          <!-- Entrée 2 -->
+          <article class="carte-plat" data-categorie="entree">
+            <div class="plat-image">
+              <img src="image/salade.jpg" alt="Salade méchouia tunisienne arrosée d'huile d'olive et olives" width="400" height="270" loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Salade méchouia grillée</h3>
+                <span class="plat-prix">9,000 TND</span>
+              </div>
+              <span class="plat-categorie">Entrée</span>
+              <p class="plat-description">Piments et tomates grillés au feu de bois, parfumés au carvi et à l’ail, accompagnés d’olives et d’huile d’olive vierge.</p>
+            </div>
+          </article>
+
+          <!-- Plat 1 -->
+          <article class="carte-plat" data-categorie="plat">
+            <div class="plat-image">
+              <img src="image/couscous-viande_0.jpg" alt="Assiette de couscous traditionnel à l'agneau et légumes fondants" width="400" height="270" loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Couscous à l’agneau</h3>
+                <span class="plat-prix">26,000 TND</span>
+              </div>
+              <span class="plat-categorie">Plat principal</span>
+              <p class="plat-description">Semoule roulée à la main et cuite à la vapeur, épaule d’agneau mijotée, pois chiches et légumes de saison.</p>
+            </div>
+          </article>
+
+          <!-- Plat 2 -->
+          <article class="carte-plat" data-categorie="plat">
+            <div class="plat-image">
+              <img src="image/dourade.jpg" alt="Daurade royale grillée aux herbes méditerranéennes et légumes" width="400" height="270" loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Daurade grillée aux herbes</h3>
+                <span class="plat-prix">32,000 TND</span>
+              </div>
+              <span class="plat-categorie">Plat principal</span>
+              <p class="plat-description">Daurade fraîche marinée au romarin et au citron confit, servie avec légumes rôtis et riz safrané.</p>
+            </div>
+          </article>
+
+          <!-- Dessert 1 -->
+          <article class="carte-plat" data-categorie="dessert">
+            <div class="plat-image">
+              <img src="image/makroudh.jpg" alt="Makroudh dorés nappés de miel et parsemés de graines de sésame" width="400" height="270" loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Makroudh au miel &amp; sésame</h3>
+                <span class="plat-prix">7,500 TND</span>
+              </div>
+              <span class="plat-categorie">Dessert</span>
+              <p class="plat-description">Semoule fondante fourrée à la pâte de dattes, délicatement parfumée à la fleur d’oranger et nappée de miel.</p>
+            </div>
+          </article>
+
+          <!-- Dessert 2 -->
+          <article class="carte-plat" data-categorie="dessert">
+            <div class="plat-image">
+              <img src="image/fondant au degla nour.jpg" alt="Fondant tiède aux dattes Deglet Nour et amandes grillées" width="400" height="270" loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Fondant aux dattes Deglet Nour</h3>
+                <span class="plat-prix">10,000 TND</span>
+              </div>
+              <span class="plat-categorie">Dessert</span>
+              <p class="plat-description">Gâteau tiède au cœur moelleux aux dattes du Sud, éclats d’amandes torréfiées et crème légère à la vanille.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="a-propos" class="section section-alternee">
+      <div class="conteneur grille-apropos">
+        <div class="apropos-texte">
+          <h2 class="titre-section">À propos de Maison Zitouna</h2>
+          <p>
+            Ouverte en 2021 au cœur de La Manouba, <strong>Maison Zitouna</strong> est née d’une
+            envie simple : faire vivre la richesse du patrimoine culinaire tunisien dans un cadre
+            moderne, lumineux et convivial.
+          </p>
+          <p>
+            Chaque matin, notre équipe sélectionne légumes, poissons et épices auprès de producteurs
+            locaux afin de garantir une carte courte, authentique et fidèle au rythme des saisons.
+          </p>
+        </div>
+
+        <div class="apropos-points">
+          <article class="carte-point">
+            <h3>Produits locaux</h3>
+            <p>Ingrédients frais livrés quotidiennement par des artisans et maraîchers de la région.</p>
+          </article>
+
+          <article class="carte-point">
+            <h3>Fait maison</h3>
+            <p>Toutes nos entrées, sauces et pâtisseries sont préparées sur place dans notre cuisine.</p>
+          </article>
+
+          <article class="carte-point">
+            <h3>Accueil chaleureux</h3>
+            <p>Salle intérieure climatisée et terrasse ombragée pour vos repas en famille ou entre amis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Réservation & Contact -->
+    <section id="reservation" class="section">
+      <div class="conteneur">
+        <header class="entete-section">
+          <h2 class="titre-section">Réservation &amp; Contact</h2>
+          <p class="sous-titre-section">Réservez votre table en quelques secondes (jusqu’à 12 personnes en ligne).</p>
+        </header>
+
+        <div class="grille-reservation">
+          <div class="infos-reservation">
+            <h3>Informations pratiques</h3>
+            <p>Pour les groupes de plus de 12 convives ou les événements privés, merci de nous contacter directement par téléphone.</p>
+            <ul class="liste-infos">
+              <li><strong>Adresse :</strong> 24, Avenue de l’Indépendance, La Manouba</li>
+              <li><strong>Téléphone :</strong> <a href="tel:+21671000000">+216 71 000 000</a></li>
+              <li><strong>E-mail :</strong> <a href="mailto:contact@maison-zitouna.tn">contact@maison-zitouna.tn</a></li>
+              <li><strong>Service midi :</strong> <time datetime="12:00">12h00</time> – <time datetime="15:30">15h30</time></li>
+              <li><strong>Service soir :</strong> <time datetime="19:00">19h00</time> – <time datetime="23:00">23h00</time></li>
+            </ul>
+          </div>
+
+          <form id="formulaire-reservation" class="formulaire-reservation" novalidate>
+            <div class="groupe-champ">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" name="nom" autocomplete="name" placeholder="Ex. Grami Amal" required aria-describedby="erreur-nom">
+              <p class="message-erreur" id="erreur-nom" aria-live="polite"></p>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="Ex. +216 20 123 456" required aria-describedby="erreur-telephone">
+              <p class="message-erreur" id="erreur-telephone" aria-live="polite"></p>
+            </div>
+
+            <div class="ligne-double">
+              <div class="groupe-champ">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required aria-describedby="erreur-date">
+                <p class="message-erreur" id="erreur-date" aria-live="polite"></p>
+              </div>
+
+              <div class="groupe-champ">
+                <label for="heure">Heure</label>
+                <select id="heure" name="heure" required aria-describedby="erreur-heure">
+                  <option value="">Choisir un créneau</option>
+                  <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="19:00">19:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                  <option value="21:00">21:00</option>
+                  <option value="21:30">21:30</option>
+                </select>
+                <p class="message-erreur" id="erreur-heure" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="personnes">Nombre de personnes (1 à 12)</label>
+              <input type="number" id="personnes" name="personnes" min="1" max="12" value="2" required aria-describedby="erreur-personnes">
+              <p class="message-erreur" id="erreur-personnes" aria-live="polite"></p>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="remarque">Remarque <span class="optionnel">(optionnel)</span></label>
+              <textarea id="remarque" name="remarque" rows="3" placeholder="Allergies, préférence terrasse, anniversaire..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-principal">Confirmer la réservation</button>
+            <p id="etat-reservation" class="etat-reservation" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page avec horaires et coordonnées -->
+  <footer class="pied-de-page">
+    <div class="conteneur grille-footer">
+      <div class="footer-colonne">
+        <p class="footer-logo">Maison <span>Zitouna</span></p>
+        <p>Cuisine tunisienne et méditerranéenne préparée avec passion au cœur de La Manouba.</p>
+      </div>
+
+      <div class="footer-colonne">
+        <h2>Horaires d’ouverture</h2>
+        <ul class="liste-horaires">
+          <li><strong>Lundi :</strong> Fermé</li>
+          <li><strong>Mar – Jeu :</strong> <time datetime="12:00">12h00</time>–<time datetime="15:30">15h30</time> / <time datetime="19:00">19h00</time>–<time datetime="23:00">23h00</time></li>
+          <li><strong>Ven – Dim :</strong> <time datetime="12:00">12h00</time>–<time datetime="23:30">23h30</time></li>
+        </ul>
+      </div>
+
+      <div class="footer-colonne">
+        <h2>Coordonnées</h2>
+        <ul class="liste-coordonnees">
+          <li>24, Avenue de l’Indépendance, La Manouba</li>
+          <li><a href="tel:+21671000000">+216 71 000 000</a></li>
+          <li><a href="mailto:contact@maison-zitouna.tn">contact@maison-zitouna.tn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bas">
+      <div class="conteneur">
+        <p>© 2026 Maison Zitouna — Site vitrine réalisé par Grami Amal.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

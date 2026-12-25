@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV et portfolio personnel de Prénom Nom, étudiant(e) en informatique de gestion à l'ESEN La Manouba.">
+  <title>CV &amp; Portfolio – Prénom Nom</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Barre de navigation principale -->
+  <header class="entete-principale">
+    <div class="conteneur entete-conteneur">
+      <a href="#accueil" class="logo" ></a> <img height="100px" width="100px" src="image/logo.webp"></a>
+
+      <nav aria-label="Navigation principale">
+        <ul id="navigation-principale" class="liste-nav">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#formation">Formation</a></li>
+          <li><a href="#experiences">Expériences</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions-entete">
+        <button type="button" id="btn-theme" class="btn-icone" aria-label="Activer le mode sombre" aria-pressed="false">🌙</button>
+        <button type="button" id="btn-menu" class="btn-icone btn-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- En-tête de présentation avec photo -->
+    <section id="accueil" class="hero" aria-labelledby="titre-principal">
+      <div class="conteneur hero-conteneur">
+        <div class="hero-photo">
+          <img src="image/maphoto.png" alt="Portrait de Prénom Nom" class="photo-profil" width="220" height="220">
+        </div>
+
+        <div class="hero-presentation">
+          <p class="surtitre">Étudiant(e) à l’ESEN La Manouba</p>
+          <h1 id="titre-principal">Grami Amal</h1>
+          <p class="accroche">
+            Future développeurse web passionnée par la création d’interfaces claires,
+            accessibles et performantes. Actuellement en recherche d’un stage pour mettre en
+            pratique mes compétences en développement front-end.
+          </p>
+          <div class="hero-boutons">
+            <a href="#projets" class="btn btn-principal">Voir mes projets</a>
+            <a href="#contact" class="btn btn-secondaire">Me contacter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formation -->
+    <section id="formation" class="section">
+      <div class="conteneur">
+        <h2 class="titre-section">Formation</h2>
+
+        <div class="liste-parcours">
+          <article class="carte-parcours">
+            <header class="carte-entete">
+              <h3>Licence en Business Computing / Informatique de Gestion</h3>
+              <p class="periode"><time datetime="2025">2025</time> – <time datetime="2028">2028</time></p>
+            </header>
+            <p class="etablissement">ESEN – École Supérieure de l’Économie Numérique, La Manouba</p>
+            <p>Programmation web (HTML5, CSS3, JavaScript), bases de données SQL, algorithmique et systèmes d’information.</p>
+          </article>
+
+          <article class="carte-parcours">
+            <header class="carte-entete">
+              <h3>Baccalauréat économie et Gestion</h3>
+              <p class="periode"><time datetime="2025">2025</time></p>
+            </header>
+            <p class="etablissement">Lycée ibn kholdoun, Tunis</p>
+            <p>Mention Assez bien. Acquisition de bases solides en économie, gestion, comptabilité et mathématiques appliquées.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  <!-- Expériences, stages et vie associative -->
+<section id="experiences" class="section section-alternee">
+  <div class="conteneur">
+    <h2 class="titre-section">Expériences, Stages &amp; Vie associative</h2>
+
+    <div class="liste-parcours">
+      <!-- Stage -->
+      <article class="carte-parcours">
+        <header class="carte-entete">
+          <h3>Stage d’initiation</h3>
+          <p class="periode"><time datetime="2026-08">Août 2026</time></p>
+        </header>
+        <p class="etablissement">Tunisie Télécom, bardo-tunis</p>
+        <ul class="liste-details">
+          <li>Découverte de l’organisation interne d’un opérateur de télécommunications et de la collaboration entre ses différents services.</li>
+          <li>Participation au suivi, à la saisie et à la vérification des dossiers et documents courants.</li>
+          <li>Utilisation des outils numériques internes dans le respect des règles de confidentialité des données.</li>
+          <li>Intégration dans une équipe professionnelle et respect des procédures de travail quotidiennes.</li>
+        </ul>
+      </article>
+
+      <!-- Club HIVE -->
+      <article class="carte-parcours">
+        <header class="carte-entete">
+          <h3>Membre actif – Club HIVE</h3>
+          <p class="periode"><time datetime="2025">2025</time> – Présent</p>
+        </header>
+        <p class="etablissement">Club HIVE, ESEN La Manouba</p>
+        <ul class="liste-details">
+          <li>Participation active à l’organisation d’événements, de conférences et d’ateliers destinés aux étudiants.</li>
+          <li>Collaboration au sein d’une équipe dynamique pour la planification, la logistique et le suivi des activités du club.</li>
+          <li>Contribution à la communication interne et à la promotion des initiatives étudiantes.</li>
+          <li>Développement des compétences transversales : travail en équipe, prise d’initiative, gestion du temps et esprit de leadership.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- Compétences (animées en JavaScript) -->
+    <section id="competences" class="section">
+      <div class="conteneur">
+        <h2 class="titre-section">Compétences</h2>
+
+        <div class="grille-competences">
+          <article class="carte-competence">
+            <h3>Front-end</h3>
+
+            <div class="competence">
+              <div class="competence-entete">
+                <span class="competence-nom">HTML5 sémantique</span>
+                <span class="competence-valeur">90 %</span>
+              </div>
+              <div class="barre-fond" role="progressbar" aria-label="Niveau en HTML5 sémantique" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="barre-remplissage" data-niveau="90"></div>
+              </div>
+            </div>
+
+            <div class="competence">
+              <div class="competence-entete">
+                <span class="competence-nom">CSS3 (Flexbox &amp; Grid)</span>
+                <span class="competence-valeur">85 %</span>
+              </div>
+              <div class="barre-fond" role="progressbar" aria-label="Niveau en CSS3" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="barre-remplissage" data-niveau="85"></div>
+              </div>
+            </div>
+
+            <div class="competence">
+              <div class="competence-entete">
+                <span class="competence-nom">JavaScript (DOM &amp; Événements)</span>
+                <span class="competence-valeur">75 %</span>
+              </div>
+              <div class="barre-fond" role="progressbar" aria-label="Niveau en JavaScript" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                <div class="barre-remplissage" data-niveau="75"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-competence">
+            <h3>Outils &amp; Bases</h3>
+
+            <div class="competence">
+              <div class="competence-entete">
+                <span class="competence-nom">Git &amp; GitHub Pages</span>
+                <span class="competence-valeur">80 %</span>
+              </div>
+              <div class="barre-fond" role="progressbar" aria-label="Niveau en Git et GitHub Pages" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="barre-remplissage" data-niveau="80"></div>
+              </div>
+            </div>
+
+            <div class="competence">
+              <div class="competence-entete">
+                <span class="competence-nom">SQL &amp; Modélisation</span>
+                <span class="competence-valeur">70 %</span>
+              </div>
+              <div class="barre-fond" role="progressbar" aria-label="Niveau en SQL" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="barre-remplissage" data-niveau="70"></div>
+              </div>
+            </div>
+
+            <div class="competence">
+              <div class="competence-entete">
+                <span class="competence-nom">Responsive Design &amp; Accessibilité</span>
+                <span class="competence-valeur">80 %</span>
+              </div>
+              <div class="barre-fond" role="progressbar" aria-label="Niveau en Responsive Design" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="barre-remplissage" data-niveau="80"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+   <!-- Projets -->
+<section id="projets" class="section section-alternee">
+  <div class="conteneur">
+    <h2 class="titre-section">Projets</h2>
+
+    <div class="grille-projets">
+      <!-- Projet 1 -->
+      <article class="carte-projet">
+        <h3>CV / Portfolio personnel</h3>
+        <p>Site monopage responsive présentant mon parcours, avec barre de navigation par ancres, mode sombre/clair mémorisé, barres de compétences animées et formulaire de contact validé côté client.</p>
+        <ul class="liste-tags">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+        </ul>
+        <a href="https://github.com/votre-pseudo/amal-grami-tp-web/tree/main/cv-portfolio" class="lien-projet" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+      </article>
+
+      <!-- Projet 2 -->
+      <article class="carte-projet">
+        <h3>Site d’un restaurant</h3>
+        <p>Site vitrine responsive avec carte des plats en grille CSS et effets au survol, menu hamburger sur mobile et formulaire de réservation validé en JavaScript.</p>
+        <ul class="liste-tags">
+          <li>Grid</li>
+          <li>Menu mobile</li>
+          <li>Validation JS</li>
+        </ul>
+        <a href="https://github.com/votre-pseudo/amal-grami-tp-web/tree/main/restaurant" class="lien-projet" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+      </article>
+
+      <!-- Projet 3 -->
+      <article class="carte-projet">
+        <h3>Application To-Do List</h3>
+        <p>Gestionnaire de tâches permettant d’ajouter (bouton ou touche Entrée), marquer comme terminées et supprimer des tâches, avec compteur restant et sauvegarde dans <code>localStorage</code>.</p>
+        <ul class="liste-tags">
+          <li>DOM</li>
+          <li>localStorage</li>
+          <li>JavaScript</li>
+        </ul>
+        <a href="https://github.com/votre-pseudo/amal-grami-tp-web/tree/main/todo-list" class="lien-projet" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+      </article>
+
+      <!-- Projet 4 -->
+      <article class="carte-projet">
+        <h3>Convertisseur d’unités ou de devises</h3>
+        <p>Outil interactif prenant en charge plusieurs catégories (longueur, masse, température) ou des devises (TND, EUR, USD), avec inversion des unités, résultat dynamique arrondi et gestion des erreurs.</p>
+        <ul class="liste-tags">
+          <li>JavaScript</li>
+          <li>Formulaires</li>
+          <li>CSS3</li>
+        </ul>
+        <a href="https://github.com/votre-pseudo/amal-grami-tp-web/tree/main/convertisseur" class="lien-projet" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+      </article>
+
+      <!-- Projet 5 -->
+      <article class="carte-projet">
+        <h3>Jeu Pierre-Feuille-Ciseaux</h3>
+        <p>Jeu interactif contre l’ordinateur avec choix aléatoire, affichage du résultat de chaque manche, mise à jour dynamique des scores et bouton Rejouer / Réinitialiser.</p>
+        <ul class="liste-tags">
+          <li>JavaScript</li>
+          <li>Événements</li>
+          <li>CSS3</li>
+        </ul>
+        <a href="https://github.com/votre-pseudo/amal-grami-tp-web/tree/main/pierre-feuille-ciseaux" class="lien-projet" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="conteneur">
+        <h2 class="titre-section">Contact</h2>
+
+        <div class="grille-contact">
+          <div class="infos-contact">
+            <h3>Restons en contact</h3>
+            <p>Vous pouvez m’écrire pour une opportunité de stage, une collaboration ou un projet académique.</p>
+            <ul class="liste-coordonnees">
+              <li><strong>Localisation :</strong> la Tunis, Tunisie</li>
+              <li><strong>E-mail :</strong> <a href="mailto:prenom.nom@esen.tn">amal.grami@esen.tn</a></li>
+              <li><strong>Téléphone :</strong> <a href="tel:+21600000000">+216 53308303</a></li>
+              <li><strong>GitHub :</strong> <a href="https://github.com/votre-pseudo" target="_blank" rel="noopener noreferrer">https://github.com/gramiamal3-ui</a></li>
+            </ul>
+          </div>
+
+          <form id="formulaire-contact" class="formulaire-contact" novalidate>
+            <div class="groupe-champ">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" name="nom" autocomplete="name" placeholder="Ex. Amira Ben Ali" required aria-describedby="erreur-nom">
+              <p class="message-erreur" id="erreur-nom" aria-live="polite"></p>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="email">Adresse e-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="exemple@domaine.tn" required aria-describedby="erreur-email">
+              <p class="message-erreur" id="erreur-email" aria-live="polite"></p>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="sujet">Sujet</label>
+              <input type="text" id="sujet" name="sujet" placeholder="Proposition de stage, question..." required aria-describedby="erreur-sujet">
+              <p class="message-erreur" id="erreur-sujet" aria-live="polite"></p>
+            </div>
+
+            <div class="groupe-champ">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Écrivez votre message ici..." required aria-describedby="erreur-message"></textarea>
+              <p class="message-erreur" id="erreur-message" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn-principal">Envoyer le message</button>
+            <p id="etat-formulaire" class="etat-formulaire" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="conteneur footer-conteneur">
+      <p>© 2026 Prénom Nom — Réalisé en HTML5, CSS3 et JavaScript pur.</p>
+      <a href="#accueil">Retour en haut</a>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-haut" class="btn-haut" aria-label="Retour en haut de la page">↑</button>
+</body>
+</html>

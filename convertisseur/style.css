@@ -1,0 +1,762 @@
+/* =========================================================
+   Variables de thème Sport / Performance (Dark + Volt)
+   ========================================================= */
+:root {
+  --couleur-fond: #090c13;
+  --couleur-surface: #121826;
+  --couleur-surface-2: #192234;
+  --couleur-champ: #0d1320;
+  --couleur-texte: #f8fafc;
+  --couleur-texte-attenue: #9aa8bd;
+  --couleur-volt: #c6ff00;
+  --couleur-volt-survol: #d4ff47;
+  --couleur-cyan: #38bdf8;
+  --couleur-bordure: #26334d;
+  --couleur-danger: #fda4af;
+  --couleur-danger-bordure: #fb7185;
+  --couleur-danger-fond: rgba(190, 18, 60, 0.22);
+  --ombre-carte: 0 22px 48px rgba(0, 0, 0, 0.45);
+  --rayon: 1.15rem;
+  --transition: 0.24s ease;
+}
+
+/* =========================================================
+   Réinitialisation et base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(198, 255, 0, 0.08), transparent 36%),
+    radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.1), transparent 38%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.014) 0,
+      rgba(255, 255, 255, 0.014) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+main {
+  flex: 1;
+  padding-block: 1.75rem 3rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-volt);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 1120px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   En-tête athlétique
+   ========================================================= */
+.entete {
+  background-color: rgba(13, 18, 30, 0.9);
+  border-bottom: 1px solid var(--couleur-bordure);
+  padding: 1.25rem 0;
+}
+
+.entete-conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.badge-marque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.45rem;
+  background-color: var(--couleur-volt);
+  color: #090c13;
+  font-size: 0.85rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  transform: skewX(-10deg);
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.entete h1 span {
+  color: var(--couleur-volt);
+}
+
+.sous-titre {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--couleur-texte-attenue);
+}
+
+.statut-app {
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(198, 255, 0, 0.35);
+  border-radius: 999px;
+  background-color: rgba(198, 255, 0, 0.08);
+  color: var(--couleur-volt);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   Grille principale (Cockpit + Photo dynamique)
+   ========================================================= */
+.grille-principale {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* =========================================================
+   Colonne gauche : Cockpit de conversion
+   ========================================================= */
+.panneau-cockpit {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-top: 4px solid var(--couleur-volt);
+  border-radius: var(--rayon);
+  padding: 1.75rem;
+  box-shadow: var(--ombre-carte);
+}
+
+/* Catégories */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-categorie {
+  padding: 0.72rem 0.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.6rem;
+  background-color: var(--couleur-surface-2);
+  color: var(--couleur-texte);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn-categorie:hover {
+  border-color: var(--couleur-volt);
+  color: var(--couleur-volt);
+  transform: translateY(-1px);
+}
+
+.btn-categorie.actif {
+  background-color: var(--couleur-volt);
+  border-color: var(--couleur-volt);
+  color: #090c13;
+  box-shadow: 0 0 20px rgba(198, 255, 0, 0.25);
+}
+
+/* Champs */
+.groupe-champ label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--couleur-texte-attenue);
+}
+
+.groupe-champ input,
+.groupe-champ select {
+  width: 100%;
+  height: 3.1rem;
+  padding: 0 1rem;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-champ);
+  border: 1.5px solid var(--couleur-bordure);
+  border-radius: 0.65rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.groupe-champ input {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.groupe-champ input::placeholder {
+  color: #5e6e88;
+  font-weight: 500;
+}
+
+.groupe-champ select option {
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+}
+
+.groupe-champ input:focus,
+.groupe-champ select:focus {
+  border-color: var(--couleur-volt);
+  box-shadow: 0 0 0 3px rgba(198, 255, 0, 0.16);
+}
+
+.groupe-champ input.champ-invalide {
+  border-color: var(--couleur-danger-bordure);
+  background-color: var(--couleur-danger-fond);
+}
+
+.message-erreur {
+  margin: 0.35rem 0 0;
+  min-height: 1.25em;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--couleur-danger);
+}
+
+/* Raccourcis sportifs */
+.zone-presets {
+  margin: 0.8rem 0 1.25rem;
+}
+
+.libelle-presets {
+  margin: 0 0 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--couleur-cyan);
+}
+
+.liste-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn-preset {
+  padding: 0.36rem 0.78rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 999px;
+  background-color: var(--couleur-champ);
+  color: var(--couleur-texte-attenue);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.btn-preset:hover {
+  border-color: var(--couleur-cyan);
+  color: var(--couleur-texte);
+}
+
+.btn-preset.actif {
+  border-color: var(--couleur-cyan);
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--couleur-cyan);
+}
+
+/* Unités & bouton d'inversion */
+.zone-unites {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+.btn-inverser {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border: 1.5px solid var(--couleur-volt);
+  border-radius: 50%;
+  background-color: var(--couleur-champ);
+  color: var(--couleur-volt);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.btn-inverser:hover {
+  background-color: var(--couleur-volt);
+  color: #090c13;
+  box-shadow: 0 0 18px rgba(198, 255, 0, 0.35);
+}
+
+.icone-inverser {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-inverser.inverse .icone-inverser {
+  transform: rotate(180deg);
+}
+
+/* Note des taux de devises */
+.note-taux {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.83rem;
+  color: var(--couleur-cyan);
+  background-color: rgba(56, 189, 248, 0.1);
+  border: 1px dashed rgba(56, 189, 248, 0.45);
+  border-radius: 0.55rem;
+}
+
+.note-taux[hidden] {
+  display: none;
+}
+
+.actions-form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.btn-reset {
+  padding: 0.46rem 1.05rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--couleur-texte-attenue);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.btn-reset:hover {
+  border-color: var(--couleur-volt);
+  color: var(--couleur-volt);
+}
+
+/* Écran de résultat façon chronomètre */
+.ecran-resultat {
+  margin-top: auto;
+  padding: 1.35rem 1.45rem;
+  background: linear-gradient(135deg, #0d1320 0%, #152035 100%);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 5px solid var(--couleur-volt);
+  border-radius: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.ecran-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.etiquette-resultat {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--couleur-texte-attenue);
+}
+
+.tag-ecran {
+  padding: 0.16rem 0.55rem;
+  border-radius: 0.35rem;
+  background-color: rgba(198, 255, 0, 0.12);
+  color: var(--couleur-volt);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.valeur-resultat {
+  display: block;
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  font-weight: 900;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+  color: var(--couleur-volt);
+  overflow-wrap: anywhere;
+}
+
+.valeur-resultat.erreur {
+  color: var(--couleur-danger);
+}
+
+.equivalence {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--couleur-cyan);
+}
+
+/* =========================================================
+   Colonne droite : Panneau photo sportif dynamique
+   ========================================================= */
+.panneau-photo {
+  display: flex;
+}
+
+.cadre-photo {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  min-height: 460px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--couleur-bordure);
+  overflow: hidden;
+  box-shadow: var(--ombre-carte);
+  background: linear-gradient(150deg, #1b2842 0%, #090d16 70%);
+}
+
+/* Ambiances de secours si les fichiers images ne sont pas encore ajoutés */
+.cadre-photo[data-theme="longueur"] {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(198, 255, 0, 0.28), transparent 48%),
+    repeating-linear-gradient(-35deg, rgba(198, 255, 0, 0.06) 0, rgba(198, 255, 0, 0.06) 2px, transparent 2px, transparent 22px),
+    linear-gradient(160deg, #17253a 0%, #090c13 85%);
+}
+
+.cadre-photo[data-theme="masse"] {
+  background:
+    radial-gradient(circle at 75% 22%, rgba(251, 146, 60, 0.3), transparent 48%),
+    repeating-linear-gradient(-35deg, rgba(251, 146, 60, 0.06) 0, rgba(251, 146, 60, 0.06) 2px, transparent 2px, transparent 22px),
+    linear-gradient(160deg, #271b20 0%, #090c13 85%);
+}
+
+.cadre-photo[data-theme="temperature"] {
+  background:
+    radial-gradient(circle at 78% 20%, rgba(56, 189, 248, 0.32), transparent 50%),
+    repeating-linear-gradient(-35deg, rgba(56, 189, 248, 0.06) 0, rgba(56, 189, 248, 0.06) 2px, transparent 2px, transparent 22px),
+    linear-gradient(160deg, #112438 0%, #090c13 85%);
+}
+
+.cadre-photo[data-theme="devises"] {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(52, 211, 153, 0.28), transparent 50%),
+    repeating-linear-gradient(-35deg, rgba(52, 211, 153, 0.06) 0, rgba(52, 211, 153, 0.06) 2px, transparent 2px, transparent 22px),
+    linear-gradient(160deg, #122926 0%, #090c13 85%);
+}
+
+.photo-sport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.cadre-photo:hover .photo-sport {
+  transform: scale(1.04);
+}
+
+.cadre-photo.sans-photo .photo-sport {
+  opacity: 0;
+}
+
+/* Grand typogramme sportif affiché tant qu'aucune photo n'est chargée */
+.motif-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 5.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cadre-photo.sans-photo .motif-fallback {
+  opacity: 1;
+}
+
+.code-fallback {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: var(--couleur-volt);
+  margin-bottom: 0.25rem;
+}
+
+.mot-fallback {
+  font-size: clamp(4.2rem, 9vw, 6.2rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  color: rgba(248, 250, 252, 0.14);
+}
+
+/* Légende en surimpression (lisible sur n'importe quelle photo) */
+.legende-photo {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 4.5rem 1.5rem 1.5rem;
+  background: linear-gradient(
+    to top,
+    rgba(6, 9, 15, 0.96) 0%,
+    rgba(6, 9, 15, 0.78) 55%,
+    rgba(6, 9, 15, 0) 100%
+  );
+}
+
+.badge-photo {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--couleur-volt);
+}
+
+.titre-photo {
+  margin: 0 0 0.4rem;
+  font-size: 1.45rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.desc-photo {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #d7e1ef;
+}
+
+/* =========================================================
+   Bandeau de repères sportifs
+   ========================================================= */
+.section-reperes {
+  margin-top: 2rem;
+}
+
+.titre-section {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.titre-section span {
+  color: var(--couleur-volt);
+}
+
+.grille-reperes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.carte-repere {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 3px solid var(--couleur-cyan);
+  border-radius: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.carte-repere:hover {
+  transform: translateY(-3px);
+  border-color: var(--couleur-volt);
+}
+
+.repere-categorie {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--couleur-cyan);
+}
+
+.carte-repere h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+.repere-valeur {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--couleur-volt);
+}
+
+.repere-valeur span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-texte-attenue);
+}
+
+/* =========================================================
+   Pied de page
+   ========================================================= */
+.pied-de-page {
+  border-top: 1px solid var(--couleur-bordure);
+  background-color: #0b0f19;
+  padding: 1.2rem 0;
+  font-size: 0.86rem;
+  color: var(--couleur-texte-attenue);
+}
+
+.footer-conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-conteneur p {
+  margin: 0;
+}
+
+.footer-note {
+  color: var(--couleur-cyan);
+  font-weight: 600;
+}
+
+/* =========================================================
+   Responsive (tablette et mobile)
+   ========================================================= */
+@media (max-width: 860px) {
+  .grille-principale {
+    grid-template-columns: 1fr;
+  }
+
+  .cadre-photo {
+    min-height: 290px;
+  }
+
+  .grille-reperes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .panneau-cockpit {
+    padding: 1.25rem;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zone-unites {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .btn-inverser {
+    justify-self: center;
+  }
+
+  .icone-inverser {
+    transform: rotate(90deg);
+  }
+
+  .btn-inverser.inverse .icone-inverser {
+    transform: rotate(270deg);
+  }
+
+  .actions-form {
+    justify-content: center;
+  }
+
+  .footer-conteneur {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-categorie,
+  .groupe-champ input,
+  .groupe-champ select,
+  .btn-preset,
+  .btn-inverser,
+  .icone-inverser,
+  .btn-reset,
+  .photo-sport,
+  .motif-fallback,
+  .carte-repere {
+    transition: none;
+  }
+}

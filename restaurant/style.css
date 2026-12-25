@@ -1,0 +1,734 @@
+/* =========================================================
+   Variables de palette (thème méditerranéen chaleureux)
+   ========================================================= */
+:root {
+  --couleur-fond: #fbf8f3;
+  --couleur-fond-alt: #f2ece1;
+  --couleur-surface: #ffffff;
+  --couleur-texte: #23261f;
+  --couleur-texte-secondaire: #52564a;
+  --couleur-accent: #b4532a;
+  --couleur-accent-survol: #923f1d;
+  --couleur-olive: #21382c;
+  --couleur-olive-clair: #f6d4b8;
+  --couleur-bordure: #ddd5c6;
+  --couleur-erreur: #b91c1c;
+  --couleur-erreur-fond: #fee2e2;
+  --couleur-succes-fond: #dcfce7;
+  --couleur-succes-texte: #166534;
+  --ombre-douce: 0 6px 20px rgba(35, 38, 31, 0.08);
+  --ombre-survol: 0 14px 28px rgba(35, 38, 31, 0.14);
+  --rayon: 0.85rem;
+  --transition: 0.3s ease;
+}
+
+/* =========================================================
+   Réinitialisation et base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--couleur-accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 1140px);
+  margin-inline: auto;
+}
+
+/* Empêche l'en-tête collant de masquer le titre lors d'un clic sur une ancre */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* =========================================================
+   En-tête et navigation responsive
+   ========================================================= */
+.entete-site {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--couleur-surface);
+  border-bottom: 1px solid var(--couleur-bordure);
+  box-shadow: 0 2px 10px rgba(35, 38, 31, 0.05);
+}
+
+.entete-conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+.logo span {
+  color: var(--couleur-accent);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.nav-principale {
+  display: flex;
+  align-items: center;
+}
+
+.liste-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-nav a {
+  color: var(--couleur-texte);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color var(--transition);
+}
+
+.liste-nav a:hover,
+.liste-nav a:focus-visible {
+  color: var(--couleur-accent);
+  text-decoration: none;
+}
+
+.liste-nav .lien-reserver {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--couleur-accent);
+  color: #ffffff;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.liste-nav .lien-reserver:hover,
+.liste-nav .lien-reserver:focus-visible {
+  background-color: var(--couleur-accent-survol);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Section Accueil (Hero)
+   ========================================================= */
+.hero {
+  padding: 4.5rem 0;
+  background-color: var(--couleur-fond-alt);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.hero-conteneur {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-texte {
+  flex: 1;
+}
+
+.surtitre {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--couleur-accent);
+}
+
+.hero-texte h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+  color: var(--couleur-olive);
+}
+
+.accroche {
+  margin: 0 0 1.75rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero-visuel {
+  flex: 1;
+}
+
+.image-hero {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-douce);
+  border: 4px solid var(--couleur-surface);
+  background-color: var(--couleur-bordure);
+}
+
+/* =========================================================
+   Boutons
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 0.78rem 1.5rem;
+  border-radius: 0.55rem;
+  border: 2px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-principal {
+  background-color: var(--couleur-accent);
+  color: #ffffff;
+}
+
+.btn-principal:hover {
+  background-color: var(--couleur-accent-survol);
+}
+
+.btn-secondaire {
+  background-color: transparent;
+  color: var(--couleur-texte);
+  border-color: var(--couleur-texte);
+}
+
+.btn-secondaire:hover {
+  border-color: var(--couleur-accent);
+  color: var(--couleur-accent);
+}
+
+/* =========================================================
+   Sections génériques
+   ========================================================= */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alternee {
+  background-color: var(--couleur-fond-alt);
+}
+
+.entete-section {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.titre-section {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  color: var(--couleur-olive);
+}
+
+.sous-titre-section {
+  margin: 0 auto;
+  max-width: 55ch;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* =========================================================
+   Carte des plats (Grid + filtres + effets au survol)
+   ========================================================= */
+.filtres-carte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.btn-filtre {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 999px;
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-filtre:hover,
+.btn-filtre.actif {
+  background-color: var(--couleur-olive);
+  border-color: var(--couleur-olive);
+  color: #ffffff;
+}
+
+.grille-carte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.75rem;
+}
+
+.carte-plat {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre-douce);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.carte-plat[hidden] {
+  display: none;
+}
+
+.carte-plat:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-survol);
+  border-color: var(--couleur-accent);
+}
+
+.plat-image {
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background-color: var(--couleur-fond-alt);
+}
+
+.plat-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.carte-plat:hover .plat-image img {
+  transform: scale(1.07);
+}
+
+.plat-contenu {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.35rem;
+}
+
+.plat-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.plat-entete h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--couleur-texte);
+}
+
+.plat-prix {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--couleur-accent);
+  white-space: nowrap;
+}
+
+.plat-categorie {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--couleur-fond-alt);
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.plat-description {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* =========================================================
+   Section À propos
+   ========================================================= */
+.grille-apropos {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.apropos-texte p {
+  color: var(--couleur-texte-secondaire);
+}
+
+.apropos-points {
+  display: grid;
+  gap: 1rem;
+}
+
+.carte-point {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  box-shadow: var(--ombre-douce);
+}
+
+.carte-point h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--couleur-olive);
+}
+
+.carte-point p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* =========================================================
+   Section Réservation & Formulaire
+   ========================================================= */
+.grille-reservation {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.infos-reservation h3 {
+  margin-top: 0;
+  font-size: 1.35rem;
+  color: var(--couleur-olive);
+}
+
+.infos-reservation p {
+  color: var(--couleur-texte-secondaire);
+}
+
+.liste-infos {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.formulaire-reservation {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 1.85rem;
+  box-shadow: var(--ombre-douce);
+}
+
+.ligne-double {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.groupe-champ {
+  margin-bottom: 1.1rem;
+}
+
+.groupe-champ label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.optionnel {
+  font-weight: 400;
+  color: var(--couleur-texte-secondaire);
+}
+
+.groupe-champ input,
+.groupe-champ select,
+.groupe-champ textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  transition: border-color var(--transition);
+}
+
+.groupe-champ textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.groupe-champ input:focus,
+.groupe-champ select:focus,
+.groupe-champ textarea:focus {
+  border-color: var(--couleur-accent);
+}
+
+.groupe-champ .champ-invalide {
+  border-color: var(--couleur-erreur);
+}
+
+.message-erreur {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: var(--couleur-erreur);
+  min-height: 1.1em;
+}
+
+.etat-reservation {
+  margin: 1rem 0 0;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.etat-reservation.succes {
+  padding: 0.85rem 1rem;
+  background-color: var(--couleur-succes-fond);
+  color: var(--couleur-succes-texte);
+}
+
+.etat-reservation.erreur {
+  padding: 0.85rem 1rem;
+  background-color: var(--couleur-erreur-fond);
+  color: var(--couleur-erreur);
+}
+
+/* =========================================================
+   Pied de page (horaires et coordonnées)
+   ========================================================= */
+.pied-de-page {
+  background-color: var(--couleur-olive);
+  color: #f4efe6;
+  padding-top: 3rem;
+}
+
+.grille-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer-logo {
+  margin: 0 0 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-logo span {
+  color: var(--couleur-olive-clair);
+}
+
+.footer-colonne h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.footer-colonne p {
+  margin: 0;
+  color: #e4ded2;
+}
+
+.liste-horaires,
+.liste-coordonnees {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  color: #e4ded2;
+}
+
+.pied-de-page a {
+  color: var(--couleur-olive-clair);
+}
+
+.footer-bas {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 1.1rem 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #e4ded2;
+}
+
+.footer-bas p {
+  margin: 0;
+}
+
+/* =========================================================
+   Responsive (tablette et mobile)
+   ========================================================= */
+@media (max-width: 768px) {
+  .btn-menu {
+    display: inline-flex;
+  }
+
+  .liste-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre-douce);
+  }
+
+  .liste-nav.ouvert {
+    display: flex;
+  }
+
+  .liste-nav a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--couleur-bordure);
+  }
+
+  .liste-nav li:last-child {
+    margin-top: 0.65rem;
+  }
+
+  .liste-nav .lien-reserver {
+    text-align: center;
+    border-bottom: none;
+  }
+
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .hero-conteneur {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .accroche {
+    margin-inline: auto;
+  }
+
+  .hero-boutons {
+    justify-content: center;
+  }
+
+  .grille-apropos,
+  .grille-reservation {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .ligne-double {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .formulaire-reservation {
+    padding: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .carte-plat,
+  .plat-image img,
+  .btn,
+  .btn-filtre {
+    transition: none;
+  }
+}

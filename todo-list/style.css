@@ -1,0 +1,522 @@
+/* =========================================================
+   Variables de thème et palette girly (rose & lilas)
+   ========================================================= */
+:root {
+  --couleur-fond: #fff2f7;
+  --couleur-point-rose: #f9bdd5;
+  --couleur-point-lilas: #e9d5ff;
+  --couleur-surface: #ffffff;
+  --couleur-surface-alt: #fff7fa;
+  --couleur-texte: #4a2033;
+  --couleur-texte-attenue: #7b4860;
+  --couleur-accent: #c2185b;
+  --couleur-accent-clair: #f472b6;
+  --couleur-accent-survol: #9d174d;
+  --couleur-bordure: #f3c4d8;
+  --couleur-succes-fond: #fce7f3;
+  --couleur-succes-bordure: #f9a8d4;
+  --couleur-edition: #7e22ce;
+  --couleur-edition-fond: #faf5ff;
+  --couleur-danger: #be123c;
+  --couleur-danger-fond: #fff1f2;
+  --degrade-ruban: linear-gradient(90deg, #f472b6 0%, #c084fc 50%, #fb7185 100%);
+  --degrade-bouton: linear-gradient(135deg, #be185d, #c2185b);
+  --degrade-bouton-survol: linear-gradient(135deg, #9d174d, #ad1457);
+  --ombre-carte: 0 12px 32px rgba(194, 24, 91, 0.12);
+  --rayon: 1.5rem;
+  --transition: 0.25s ease;
+}
+
+/* =========================================================
+   Réinitialisation et styles de base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  background-image:
+    radial-gradient(var(--couleur-point-rose) 1.5px, transparent 1.5px),
+    radial-gradient(var(--couleur-point-lilas) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+main {
+  flex: 1;
+  padding-block: 0 2.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 710px);
+  margin-inline: auto;
+}
+
+/* Classe accessible pour les labels et titres réservés aux lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   En-tête
+   ========================================================= */
+.entete {
+  padding: 2.75rem 0 1.85rem;
+  text-align: center;
+}
+
+.entete h1 {
+  margin: 0 0 0.45rem;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  font-style: italic;
+  font-size: clamp(2rem, 4.5vw, 2.7rem);
+  color: var(--couleur-accent);
+  text-shadow: 0 2px 10px rgba(244, 114, 182, 0.28);
+}
+
+.entete h1::before {
+  content: "✿ ";
+  font-style: normal;
+  color: var(--couleur-accent-clair);
+}
+
+.entete h1::after {
+  content: " ✿";
+  font-style: normal;
+  color: var(--couleur-accent-clair);
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--couleur-texte-attenue);
+  font-size: 0.98rem;
+}
+
+/* =========================================================
+   Carte principale
+   ========================================================= */
+.carte-app {
+  background-color: var(--couleur-surface);
+  background-image: var(--degrade-ruban);
+  background-size: 100% 7px;
+  background-repeat: no-repeat;
+  background-position: top;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 2.15rem 1.85rem 1.85rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.titre-section {
+  margin: 0 0 0.85rem;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: 1.18rem;
+  color: var(--couleur-accent);
+}
+
+/* =========================================================
+   Formulaire d'ajout
+   ========================================================= */
+.ligne-ajout {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ligne-ajout input,
+.champ-edition {
+  flex: 1;
+  min-width: 0;
+  padding: 0.78rem 1.15rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-surface-alt);
+  border: 1.5px solid var(--couleur-bordure);
+  border-radius: 999px;
+  transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.ligne-ajout input::placeholder,
+.champ-edition::placeholder {
+  color: #a66c85;
+}
+
+.ligne-ajout input:focus,
+.champ-edition:focus {
+  border-color: var(--couleur-accent);
+  background-color: var(--couleur-surface);
+  box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.22);
+}
+
+.champ-invalide,
+.ligne-ajout input.champ-invalide,
+.champ-edition.champ-invalide {
+  border-color: var(--couleur-danger);
+}
+
+.message-erreur {
+  margin: 0.45rem 0 0 0.75rem;
+  min-height: 1.25em;
+  font-size: 0.88rem;
+  color: var(--couleur-danger);
+}
+
+/* =========================================================
+   Boutons génériques
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn-principal {
+  background-image: var(--degrade-bouton);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(194, 24, 91, 0.25);
+}
+
+.btn-principal:hover {
+  background-image: var(--degrade-bouton-survol);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(194, 24, 91, 0.32);
+}
+
+.btn-secondaire {
+  background-color: var(--couleur-surface-alt);
+  color: var(--couleur-danger);
+  border-color: var(--couleur-bordure);
+  font-size: 0.86rem;
+  padding: 0.5rem 1.05rem;
+}
+
+.btn-secondaire:hover {
+  background-color: var(--couleur-danger-fond);
+  border-color: var(--couleur-danger);
+}
+
+/* =========================================================
+   Barre d'outils : compteur et filtres
+   ========================================================= */
+.section-liste {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1.5px dashed var(--couleur-bordure);
+}
+
+.barre-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.compteur {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--couleur-texte-attenue);
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn-filtre {
+  padding: 0.4rem 0.95rem;
+  border: 1.5px solid var(--couleur-bordure);
+  border-radius: 999px;
+  background-color: var(--couleur-surface-alt);
+  color: var(--couleur-texte);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn-filtre:hover {
+  border-color: var(--couleur-accent);
+  color: var(--couleur-accent);
+  transform: translateY(-1px);
+}
+
+.btn-filtre.actif {
+  background-color: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(194, 24, 91, 0.22);
+}
+
+/* =========================================================
+   Liste des tâches
+   ========================================================= */
+.liste-taches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.item-tache {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.05rem;
+  background-color: var(--couleur-surface-alt);
+  border: 1.5px solid var(--couleur-bordure);
+  border-radius: 1rem;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.item-tache:hover {
+  border-color: var(--couleur-accent-clair);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(244, 114, 182, 0.16);
+}
+
+.item-tache.terminee {
+  background-color: var(--couleur-succes-fond);
+  border-color: var(--couleur-succes-bordure);
+}
+
+.label-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.case-tache {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--couleur-accent);
+  cursor: pointer;
+}
+
+.texte-tache {
+  overflow-wrap: anywhere;
+  transition: color var(--transition);
+}
+
+.item-tache.terminee .texte-tache {
+  text-decoration: line-through;
+  text-decoration-color: var(--couleur-accent-clair);
+  text-decoration-thickness: 2px;
+  color: var(--couleur-texte-attenue);
+}
+
+/* Boutons d'action (Modifier / Supprimer) */
+.actions-tache {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-action {
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--couleur-bordure);
+  border-radius: 999px;
+  background-color: var(--couleur-surface);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn-modifier {
+  color: var(--couleur-edition);
+}
+
+.btn-modifier:hover {
+  background-color: var(--couleur-edition-fond);
+  border-color: var(--couleur-edition);
+}
+
+.btn-supprimer {
+  color: var(--couleur-danger);
+}
+
+.btn-supprimer:hover {
+  background-color: var(--couleur-danger-fond);
+  border-color: var(--couleur-danger);
+}
+
+.btn-enregistrer {
+  background-color: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  color: #ffffff;
+}
+
+.btn-enregistrer:hover {
+  background-color: var(--couleur-accent-survol);
+}
+
+.btn-annuler {
+  color: var(--couleur-texte-attenue);
+}
+
+.btn-annuler:hover {
+  border-color: var(--couleur-texte-attenue);
+  color: var(--couleur-texte);
+}
+
+/* Mode édition en ligne */
+.item-tache.edition {
+  display: block;
+  border-color: var(--couleur-accent);
+  background-color: var(--couleur-surface);
+  box-shadow: 0 4px 14px rgba(194, 24, 91, 0.14);
+}
+
+.form-edition {
+  width: 100%;
+}
+
+.ligne-edition {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.champ-edition {
+  padding: 0.52rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.message-erreur-inline {
+  margin: 0.35rem 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--couleur-danger);
+}
+
+/* État vide et pied de carte */
+.message-vide {
+  margin: 1rem 0 0;
+  padding: 1.65rem 1rem;
+  text-align: center;
+  color: var(--couleur-texte-attenue);
+  background-color: var(--couleur-surface-alt);
+  border: 1.5px dashed var(--couleur-bordure);
+  border-radius: 1rem;
+}
+
+.message-vide[hidden] {
+  display: none;
+}
+
+.pied-carte {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.1rem;
+}
+
+/* =========================================================
+   Pied de page
+   ========================================================= */
+.pied-de-page {
+  padding: 1.25rem 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--couleur-texte-attenue);
+  border-top: 1px solid var(--couleur-bordure);
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+.pied-de-page p {
+  margin: 0;
+}
+
+/* =========================================================
+   Responsive (mobile)
+   ========================================================= */
+@media (max-width: 540px) {
+  .carte-app {
+    padding: 1.85rem 1.25rem 1.35rem;
+  }
+
+  .ligne-ajout {
+    flex-direction: column;
+  }
+
+  .item-tache {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions-tache {
+    justify-content: flex-end;
+  }
+
+  .ligne-edition {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-action {
+    padding: 0.45rem 0.9rem;
+  }
+
+  .pied-carte {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ligne-ajout input,
+  .champ-edition,
+  .btn,
+  .btn-filtre,
+  .item-tache,
+  .texte-tache,
+  .btn-action {
+    transition: none;
+  }
+}
