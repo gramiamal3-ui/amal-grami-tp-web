@@ -1,0 +1,170 @@
+/* Feuille de style — Page d'accueil TP Programmation Web (Amal Grami) */
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --border: #dbe2ef;
+  --radius: 0.75rem;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.container {
+  width: min(100% - 2rem, 66rem);
+  margin-inline: auto;
+}
+
+/* En-tête */
+.site-header {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #ffffff;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  color: #e2e8f0;
+  font-size: 1.05rem;
+}
+
+/* Contenu principal */
+main {
+  flex: 1;
+  padding: 2.5rem 0 3.5rem;
+}
+
+main h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.intro {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+}
+
+/* Grille des projets */
+.projects-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card article {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.badge {
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.project-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.project-card p {
+  flex: 1;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.project-link {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  background-color: var(--primary-hover);
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Pied de page */
+.site-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 2.25rem 0;
+  }
+
+  main {
+    padding: 1.75rem 0 2.5rem;
+  }
+}
